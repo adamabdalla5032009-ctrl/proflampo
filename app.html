@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProfLampo — Strumenti</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="stile.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231d2330'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7l1-9z' fill='%23ffd447'/%3E%3C/svg%3E">
+<script src="config.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1d2330"/><path d="M18 4 8 18h7l-2 10 11-15h-7l1-9z" fill="#ffd447"/></svg>ProfLampo</a>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="giudizi" aria-selected="true">Giudizi</button>
+      <button role="tab" data-tab="verifiche" aria-selected="false">Verifiche DSA/BES</button>
+    </nav>
+    <div class="status">
+      <span id="badge" class="badge">Demo</span>
+      <button id="btnSblocca" class="btn btn-lampo btn-sm">Sblocca tutto</button>
+    </div>
+  </div>
+</header>
+
+<main class="app wrap">
+
+  <!-- ================= GIUDIZI ================= -->
+  <section id="tab-giudizi" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h1>Giudizi globali</h1>
+        <p>Scegli i livelli di ogni alunno: il giudizio si scrive da solo. Puoi modificarlo a mano prima di copiarlo nel registro.</p>
+      </div>
+    </div>
+
+    <div class="toolbar card">
+      <label class="field">Periodo
+        <select id="gPeriodo">
+          <option value="q1">Primo periodo (quadrimestre / trimestre)</option>
+          <option value="fin">Fine anno</option>
+        </select>
+      </label>
+      <label class="inline"><input type="checkbox" id="gConcl" checked> Frase conclusiva</label>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost btn-sm" id="gSvuota">Svuota classe</button>
+      <button class="btn btn-primary btn-sm" id="gCopiaTutti">Copia tutti i giudizi</button>
+    </div>
+
+    <p class="hint" style="margin:-6px 0 14px">🔒 Usa sigle o numeri, non nomi completi. Tutto resta salvato solo su questo computer.</p>
+
+    <div id="studs" class="studs"></div>
+
+    <div class="add-row">
+      <button class="btn btn-ghost" id="gAdd">+ Aggiungi alunno</button>
+    </div>
+    <div id="gLock" class="lock-note" hidden>
+      <p><strong>Nella demo puoi lavorare con <span class="nGratis">3</span> alunni.</strong> Sblocca la versione completa per tutta la classe e per tutte le tue classi.</p>
+      <button class="btn btn-lampo btn-sm" data-open-sblocca>Sblocca tutto</button>
+    </div>
+  </section>
+
+  <!-- ================= VERIFICHE ================= -->
+  <section id="tab-verifiche" role="tabpanel" hidden>
+    <div class="panel-head">
+      <div>
+        <h1>Verifiche ad alta leggibilità</h1>
+        <p>Incolla la verifica: ottieni subito la versione per alunni DSA/BES, pronta da stampare o salvare in PDF.</p>
+      </div>
+      <button class="btn btn-primary no-print" id="vStampa">🖨️ Stampa / Salva PDF</button>
+    </div>
+
+    <div class="vf-layout">
+      <div class="vf-controls card">
+        <label class="field">Testo della verifica
+          <textarea id="vTesto" spellcheck="true"></textarea>
+        </label>
+        <p class="hint">Domande numerate (<code>1.</code>) → spazio per la risposta. Opzioni (<code>a)</code> o <code>-</code>) → casella da barrare. <code>**parola**</code> → grassetto.</p>
+
+        <label class="field">Parole chiave in grassetto (separate da virgola)
+          <input type="text" id="vKw" placeholder="es. evaporazione, nuvole">
+        </label>
+
+        <div class="vf-opts">
+          <label class="field">Carattere
+            <select id="vFont">
+              <option value="Verdana">Verdana</option>
+              <option value="Arial">Arial</option>
+              <option value="Tahoma">Tahoma</option>
+              <option value="'Trebuchet MS'">Trebuchet</option>
+              <option value="'Century Gothic'">Century Gothic</option>
+            </select>
+          </label>
+          <label class="field">Dimensione
+            <select id="vSize">
+              <option value="12pt">12 pt</option>
+              <option value="14pt">14 pt</option>
+              <option value="16pt">16 pt</option>
+              <option value="18pt">18 pt</option>
+            </select>
+          </label>
+          <label class="field">Interlinea
+            <select id="vLh">
+              <option value="1.5">1,5</option>
+              <option value="1.8">1,8</option>
+              <option value="2.1">2</option>
+            </select>
+          </label>
+          <label class="field">Righe per risposta
+            <select id="vRighe">
+              <option value="0">Nessuna</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="6">6</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="vf-checks">
+          <label class="inline"><input type="checkbox" id="vSplit"> Una frase per riga</label>
+          <label class="inline"><input type="checkbox" id="vUpper"> Stampato maiuscolo</label>
+          <label class="inline"><input type="checkbox" id="vSpacing"> Lettere e parole più distanziate</label>
+          <label class="inline"><input type="checkbox" id="vIntest"> Intestazione Nome / Classe / Data</label>
+        </div>
+      </div>
+
+      <div class="page-wrap">
+        <div id="vPage" class="page" aria-label="Anteprima della verifica"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= SBLOCCO ================= -->
+<dialog id="dlgSblocca">
+  <form method="dialog" class="modal">
+    <h2>Sblocca ProfLampo</h2>
+    <p class="muted">Giudizi per tutte le classi e verifiche DSA/BES da stampare, fino a fine anno scolastico. Pagamento unico, nessun abbonamento.</p>
+    <a class="btn btn-lampo btn-lg buy" data-buy href="#">Richiedi l'accesso a <span class="prezzo">9€</span></a>
+    <p class="small muted" style="margin:-10px 0 18px">Pagamento con bonifico: scrivici e ti mandiamo i dati. Appena arriva il bonifico ricevi il codice per email.<br>Non si apre la posta? Scrivi a <strong class="email-text"></strong></p>
+    <div class="or">Hai già il codice?</div>
+    <div class="code-row">
+      <input type="text" id="codice" placeholder="LAMPO-XXXX-XXXX" autocomplete="off" aria-label="Codice di sblocco">
+      <button class="btn btn-primary" id="btnCodice" type="button">Attiva</button>
+    </div>
+    <p class="err" id="codErr" role="alert"></p>
+    <button class="icon-btn close" value="chiudi" aria-label="Chiudi">×</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+const CFG = Object.assign({prezzo:'9€', codiceHash:'', alunniGratis:3}, window.PROFLAMPO || {});
+const KEY = 'proflampo:v1';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+/* ---------------- Stato ---------------- */
+const DIMS = [
+  {k:'freq', label:'Frequenza',          opts:[[4,'Regolare'],[3,'Abbastanza regolare'],[2,'Discontinua'],[1,'Saltuaria']]},
+  {k:'comp', label:'Comportamento',      opts:[[4,'Responsabile'],[3,'Corretto'],[2,'Non sempre corretto'],[1,'Da migliorare']]},
+  {k:'part', label:'Partecipazione',     opts:[[4,'Attiva'],[3,'Adeguata'],[2,'Discontinua'],[1,'Passiva']]},
+  {k:'imp',  label:'Impegno',            opts:[[4,'Costante e accurato'],[3,'Regolare'],[2,'Discontinuo'],[1,'Scarso']]},
+  {k:'met',  label:'Metodo e autonomia', opts:[[4,'Autonomo ed efficace'],[3,'Abbastanza autonomo'],[2,'Poco autonomo'],[1,'Non autonomo']]},
+  {k:'app',  label:'Apprendimenti',      opts:[[5,'Ottimo'],[4,'Distinto'],[3,'Buono'],[2,'Sufficiente'],[1,'Non sufficiente']]},
+  {k:'prog', label:'Progressi',          opts:[[4,'Notevoli'],[3,'Regolari'],[2,'Lenti'],[1,'Minimi']]},
+];
+const MAX = Object.fromEntries(DIMS.map(d => [d.k, d.opts[0][0]]));
+const DEF = {freq:4, comp:3, part:3, imp:3, met:3, app:3, prog:3};
+
+const SAMPLE_VF = `Verifica di scienze – Il ciclo dell'acqua
+
+1. Che cos'è l'evaporazione? Spiega con parole tue.
+2. Quale di questi è uno stato dell'acqua?
+a) Solido
+b) Morbido
+c) Veloce
+3. Leggi e rispondi. L'acqua del mare si scalda con il sole. Diventa vapore e sale verso il cielo. In alto il vapore si raffredda e forma le nuvole. Da dove viene la pioggia?`;
+
+let state = load() || {
+  pro: false,
+  periodo: 'q1',
+  concl: true,
+  nextId: 4,
+  alunni: [
+    {id:1, sigla:'', g:'F', seed:0, edited:false, testo:'', v:{freq:4, comp:4, part:4, imp:4, met:4, app:5, prog:3}},
+    {id:2, sigla:'', g:'M', seed:1, edited:false, testo:'', v:{...DEF}},
+    {id:3, sigla:'', g:'M', seed:2, edited:false, testo:'', v:{freq:2, comp:2, part:2, imp:2, met:2, app:2, prog:2}},
+  ],
+  vf: {testo:SAMPLE_VF, kw:'evaporazione, vapore, nuvole, pioggia', font:'Verdana', size:'14pt', lh:'1.8', righe:'3', split:true, upper:false, spacing:true, intest:true}
+};
+
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+
+/* ---------------- Testi dei giudizi ---------------- */
+const INTRO = {
+  q1: ["Nel corso del primo periodo dell'anno scolastico", "In questa prima parte dell'anno scolastico", "Durante il primo periodo didattico"],
+  fin: ["Nel corso dell'anno scolastico", "Durante l'anno scolastico", "Nel corso di quest'anno scolastico"],
+};
+const RIF = { q1: "rispetto alla situazione di partenza", fin: "rispetto all'inizio dell'anno" };
+
+const T = {
+  freq: {
+    4: ["ha frequentato con regolarità e puntualità", "ha frequentato le lezioni in modo assiduo e regolare"],
+    3: ["ha frequentato in modo abbastanza regolare", "ha frequentato le lezioni con discreta regolarità"],
+    2: ["ha frequentato in modo discontinuo", "ha frequentato le lezioni in modo non sempre regolare"],
+    1: ["ha frequentato in modo saltuario, con numerose assenze", "ha registrato frequenti assenze, che hanno inciso sul percorso di apprendimento"],
+  },
+  comp: {
+    4: ["Il comportamento è stato sempre corretto e responsabile e i rapporti con compagni e insegnanti sono stati positivi e collaborativi.", "Ha mantenuto un comportamento corretto e rispettoso delle regole, instaurando rapporti sereni e collaborativi con compagni e adulti."],
+    3: ["Il comportamento è stato generalmente corretto e i rapporti con compagni e insegnanti sono stati positivi.", "Ha mostrato un comportamento corretto e si è relazionat{o} in modo adeguato con compagni e insegnanti."],
+    2: ["Il comportamento non è stato sempre corretto e, in alcune occasioni, ha richiesto richiami al rispetto delle regole.", "Ha faticato talvolta a rispettare le regole della convivenza scolastica; le relazioni con i compagni sono da consolidare."],
+    1: ["Il comportamento è stato spesso poco rispettoso delle regole e ha richiesto frequenti interventi da parte dei docenti.", "Fatica a rispettare le regole condivise e a gestire in modo adeguato le relazioni con compagni e adulti."],
+  },
+  part: {
+    4: ["Ha partecipato alle attività con vivo interesse, intervenendo in modo pertinente e costruttivo.", "Ha dimostrato curiosità e interesse costanti, partecipando attivamente alla vita della classe."],
+    3: ["Ha partecipato alle attività con interesse, intervenendo in modo generalmente pertinente.", "Ha mostrato un interesse adeguato e ha partecipato alle proposte didattiche."],
+    2: ["La partecipazione è stata discontinua e l'interesse selettivo, legato soprattutto ad alcune attività.", "Ha partecipato in modo non sempre attivo e va sollecitat{o} a intervenire."],
+    1: ["La partecipazione è stata passiva e l'interesse limitato; necessita di continue sollecitazioni.", "Ha mostrato scarso interesse per le attività proposte e partecipa solo se sollecitat{o}."],
+  },
+  imp: {
+    4: ["L'impegno è stato costante e accurato, sia in classe sia nello svolgimento dei compiti a casa.", "Si è impegnat{o} con serietà e continuità, portando a termine i lavori con cura."],
+    3: ["L'impegno è stato regolare.", "Si è impegnat{o} in modo generalmente costante."],
+    2: ["L'impegno è stato discontinuo, in particolare nello svolgimento dei compiti a casa.", "Si è impegnat{o} in modo non sempre costante."],
+    1: ["L'impegno è stato scarso e superficiale.", "Si è impegnat{o} in modo limitato e spesso non ha portato a termine le consegne."],
+  },
+  met: {
+    4: ["Ha acquisito un metodo di lavoro autonomo, organizzato ed efficace.", "Lavora in modo autonomo e ordinato, organizzando con efficacia tempi e materiali."],
+    3: ["Ha acquisito un metodo di lavoro abbastanza autonomo e organizzato.", "Lavora con una buona autonomia, anche se in alcune situazioni necessita di indicazioni."],
+    2: ["Il metodo di lavoro è ancora poco organizzato e richiede la guida dell'insegnante.", "Ha un'autonomia operativa parziale e necessita di supporto nell'organizzazione del lavoro."],
+    1: ["Non ha ancora acquisito un metodo di lavoro autonomo e necessita di una guida costante.", "Va guidat{o} costantemente nell'esecuzione delle consegne e nell'organizzazione del lavoro."],
+  },
+  app: {
+    5: ["Ha raggiunto un livello globale di apprendimento ottimo, dimostrando conoscenze complete e approfondite e abilità sicure.", "Le conoscenze e le abilità acquisite risultano complete, sicure e approfondite: il livello globale degli apprendimenti è ottimo."],
+    4: ["Ha raggiunto un livello globale di apprendimento distinto, con conoscenze complete e abilità sicure.", "Le conoscenze acquisite sono complete e ben strutturate: il livello globale degli apprendimenti è distinto."],
+    3: ["Ha raggiunto un buon livello globale di apprendimento, con conoscenze adeguate e abilità generalmente sicure.", "Le conoscenze e le abilità acquisite risultano adeguate: il livello globale degli apprendimenti è buono."],
+    2: ["Ha raggiunto un livello globale di apprendimento sufficiente, con conoscenze essenziali e abilità da consolidare.", "Le conoscenze acquisite sono essenziali: il livello globale degli apprendimenti è sufficiente."],
+    1: ["Il livello globale di apprendimento raggiunto non è ancora sufficiente: le conoscenze sono frammentarie e le abilità di base vanno consolidate.", "Le conoscenze acquisite risultano lacunose e le abilità di base non sono ancora consolidate: il livello globale degli apprendimenti non è sufficiente."],
+  },
+  prog: {
+    4: ["Ha compiuto notevoli progressi {rif}.", "{Rif}, ha fatto registrare progressi significativi."],
+    3: ["Ha compiuto progressi regolari {rif}.", "{Rif}, si osservano progressi costanti."],
+    2: ["Ha compiuto progressi lenti {rif}.", "{Rif}, i progressi sono stati modesti."],
+    1: ["Ha compiuto progressi minimi {rif}.", "{Rif}, non si rilevano ancora progressi significativi."],
+  },
+};
+const CONCL = {
+  q1: {
+    alto: ["Si incoraggia a proseguire con lo stesso impegno.", "Si invita a proseguire il percorso con lo stesso entusiasmo."],
+    medio: ["Si invita a proseguire il percorso con impegno costante.", "Con un impegno costante potrà consolidare ulteriormente i risultati raggiunti."],
+    basso: ["Si auspica un impegno più costante nella seconda parte dell'anno scolastico.", "Si auspica una maggiore continuità nell'impegno nel prosieguo dell'anno."],
+  },
+  fin: {
+    alto: ["Il percorso scolastico svolto è pienamente positivo.", "Ha concluso l'anno scolastico in modo pienamente positivo."],
+    medio: ["Il percorso scolastico svolto è complessivamente positivo.", "Ha concluso l'anno scolastico in modo complessivamente positivo."],
+    basso: ["Si consiglia di consolidare le abilità di base durante il periodo estivo.", "Si raccomanda di consolidare durante l'estate le conoscenze e le abilità di base."],
+  },
+};
+
+const pick = (arr, seed, off) => arr[(seed + off) % arr.length];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+function fascia(v){
+  if (v.app === 1) return 'basso';
+  const r = DIMS.reduce((t, d) => t + v[d.k] / MAX[d.k], 0) / DIMS.length;
+  return r >= .85 ? 'alto' : r >= .6 ? 'medio' : 'basso';
+}
+
+function genera(a){
+  const p = state.periodo, s = a.seed, v = a.v, f = a.g === 'F';
+  const parts = [`${pick(INTRO[p], s, 0)}, ${f ? "l'alunna" : "l'alunno"} ${pick(T.freq[v.freq], s, 1)}.`];
+  ['comp','part','imp','met','app','prog'].forEach((k, i) => parts.push(pick(T[k][v[k]], s, i)));
+  if (state.concl) parts.push(pick(CONCL[p][fascia(v)], s, 3));
+  return parts.join(' ')
+    .replace(/\{o\}/g, f ? 'a' : 'o')
+    .replace(/\{rif\}/g, RIF[p])
+    .replace(/\{Rif\}/g, cap(RIF[p]));
+}
+
+/* ---------------- Rendering giudizi ---------------- */
+const studsEl = $('#studs');
+
+function cardHTML(a, i){
+  const dims = DIMS.map(d => `
+    <label class="field">${d.label}
+      <select data-k="${d.k}" data-lvl="${a.v[d.k]}">
+        ${d.opts.map(([val, lab]) => `<option value="${val}"${a.v[d.k] == val ? ' selected' : ''}>${lab}</option>`).join('')}
+      </select>
+    </label>`).join('');
+  return `
+  <article class="stud card" data-id="${a.id}">
+    <div class="stud-head">
+      <span class="num">${i + 1}</span>
+      <input type="text" class="sigla" placeholder="Sigla (es. M.R.)" value="${esc(a.sigla)}" aria-label="Sigla alunno ${i + 1}">
+      <div class="seg" role="group" aria-label="Genere">
+        <button type="button" data-g="M" class="${a.g === 'M' ? 'on' : ''}">Alunno</button>
+        <button type="button" data-g="F" class="${a.g === 'F' ? 'on' : ''}">Alunna</button>
+      </div>
+      <button type="button" class="icon-btn del" title="Rimuovi alunno" aria-label="Rimuovi alunno ${i + 1}">×</button>
+    </div>
+    <div class="dims">${dims}</div>
+    <textarea class="out" aria-label="Giudizio alunno ${i + 1}">${esc(a.testo)}</textarea>
+    <div class="stud-foot">
+      <span class="${a.edited ? 'flag' : 'count'}">${footText(a)}</span>
+      <button type="button" class="btn btn-ghost btn-sm regen">↻ Altra versione</button>
+      <button type="button" class="btn btn-primary btn-sm copy">Copia</button>
+    </div>
+  </article>`;
+}
+function footText(a){
+  return a.edited ? `Modificato a mano · ${a.testo.length} caratteri` : `${a.testo.length} caratteri`;
+}
+
+function renderStuds(){
+  state.alunni.forEach(a => { if (!a.edited) a.testo = genera(a); });
+  studsEl.innerHTML = state.alunni.map(cardHTML).join('');
+  updateLock();
+  save();
+}
+
+function refreshCard(a){
+  const card = studsEl.querySelector(`[data-id="${a.id}"]`);
+  if (!card) return;
+  if (!a.edited) { a.testo = genera(a); card.querySelector('.out').value = a.testo; }
+  const ft = card.querySelector('.stud-foot span');
+  ft.className = a.edited ? 'flag' : 'count';
+  ft.textContent = footText(a);
+  save();
+}
+
+const byCard = el => state.alunni.find(a => a.id == el.closest('.stud').dataset.id);
+
+studsEl.addEventListener('change', e => {
+  const sel = e.target.closest('select[data-k]');
+  if (!sel) return;
+  const a = byCard(sel);
+  a.v[sel.dataset.k] = +sel.value;
+  sel.dataset.lvl = sel.value;
+  refreshCard(a);
+});
+studsEl.addEventListener('input', e => {
+  const a = e.target.closest('.stud') && byCard(e.target);
+  if (!a) return;
+  if (e.target.classList.contains('sigla')) { a.sigla = e.target.value; save(); }
+  if (e.target.classList.contains('out')) { a.testo = e.target.value; a.edited = true; refreshCard(a); }
+});
+studsEl.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const a = byCard(b);
+  if (b.dataset.g) {
+    a.g = b.dataset.g;
+    b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    if (a.edited && !confirm('Hai modificato questo giudizio a mano. Riscriverlo con il nuovo genere?')) return;
+    a.edited = false; refreshCard(a);
+  } else if (b.classList.contains('regen')) {
+    a.seed++; a.edited = false; refreshCard(a);
+  } else if (b.classList.contains('copy')) {
+    copia(a.testo);
+  } else if (b.classList.contains('del')) {
+    if (state.alunni.length === 1) { toast('Serve almeno un alunno'); return; }
+    if (!confirm('Rimuovere questo alunno?')) return;
+    state.alunni = state.alunni.filter(x => x !== a);
+    renderStuds();
+  }
+});
+
+$('#gAdd').addEventListener('click', () => {
+  if (!state.pro && state.alunni.length >= CFG.alunniGratis) { apriSblocco(); return; }
+  const last = state.alunni[state.alunni.length - 1];
+  state.alunni.push({id: state.nextId++, sigla:'', g:'M', seed: (last ? last.seed + 1 : 0), edited:false, testo:'', v:{...DEF}});
+  renderStuds();
+  const cards = $$('.stud', studsEl);
+  cards[cards.length - 1].scrollIntoView({behavior:'smooth', block:'center'});
+  cards[cards.length - 1].querySelector('.sigla').focus({preventScroll:true});
+});
+$('#gSvuota').addEventListener('click', () => {
+  if (!confirm('Cancellare tutti gli alunni e ricominciare con una classe vuota?')) return;
+  state.alunni = [{id: state.nextId++, sigla:'', g:'M', seed:0, edited:false, testo:'', v:{...DEF}}];
+  renderStuds();
+});
+$('#gCopiaTutti').addEventListener('click', () => {
+  copia(state.alunni.map((a, i) => `${i + 1}. ${a.sigla.trim() || 'Alunno ' + (i + 1)}\n${a.testo}`).join('\n\n'));
+});
+$('#gPeriodo').addEventListener('change', e => { state.periodo = e.target.value; renderStuds(); });
+$('#gConcl').addEventListener('change', e => { state.concl = e.target.checked; renderStuds(); });
+
+function updateLock(){
+  $('#gLock').hidden = state.pro || state.alunni.length < CFG.alunniGratis;
+}
+
+/* ---------------- Verifiche ---------------- */
+const vf = state.vf;
+const vEls = {testo:'#vTesto', kw:'#vKw', font:'#vFont', size:'#vSize', lh:'#vLh', righe:'#vRighe', split:'#vSplit', upper:'#vUpper', spacing:'#vSpacing', intest:'#vIntest'};
+for (const [k, sel] of Object.entries(vEls)) {
+  const el = $(sel);
+  if (el.type === 'checkbox') el.checked = !!vf[k]; else el.value = vf[k];
+  el.addEventListener('input', () => { vf[k] = el.type === 'checkbox' ? el.checked : el.value; renderVf(); save(); });
+}
+
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function fmt(s){
+  let h = esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const kws = vf.kw.split(',').map(x => x.trim()).filter(Boolean).sort((a, b) => b.length - a.length);
+  for (const kw of kws) {
+    const re = new RegExp('(^|[^\\p{L}\\p{N}>])(' + escRe(esc(kw)) + ')(?=[^\\p{L}\\p{N}]|$)', 'giu');
+    h = h.replace(re, '$1<strong>$2</strong>');
+  }
+  return h;
+}
+function frasi(t){
+  const parts = vf.split ? t.split(/(?<=[.!?;:])\s+(?=[A-ZÀ-ÖØ-Þ«"“(])/u) : [t];
+  return parts.map(p => `<span class="s">${fmt(p)}</span>`).join(vf.split ? '' : ' ');
+}
+
+const RE_Q = /^(\d{1,2})\s*[.)]\s+(.*)$/;
+const RE_OPT = /^([a-hA-H])\s*[)]\s+(.*)$|^[-•]\s+(.*)$/;
+
+function renderVf(){
+  const page = $('#vPage');
+  page.style.setProperty('--vf-font', vf.font);
+  page.style.setProperty('--vf-size', vf.size);
+  page.style.setProperty('--vf-lh', vf.lh);
+  page.style.setProperty('--vf-ls', vf.spacing ? '.05em' : '0');
+  page.style.setProperty('--vf-ws', vf.spacing ? '.18em' : '0');
+  page.classList.toggle('upper', vf.upper);
+
+  const righe = +vf.righe;
+  const linee = () => righe ? `<div class="lines">${'<div class="ln"></div>'.repeat(righe)}</div>` : '';
+  const lines = vf.testo.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  let html = vf.intest
+    ? '<div class="intest"><span>Nome <i></i></span><span>Classe <i></i></span><span>Data <i></i></span></div>'
+    : '';
+
+  lines.forEach((l, i) => {
+    const next = lines[i + 1] || '';
+    const nextIsOpt = RE_OPT.test(next);
+    const mq = l.match(RE_Q), mo = l.match(RE_OPT);
+    if (mq) {
+      html += `<div class="q"><span class="qn">${mq[1]}.</span><div>${frasi(mq[2])}</div></div>`;
+      if (!nextIsOpt) html += linee();
+    } else if (mo) {
+      const testo = mo[2] !== undefined ? `${mo[1].toLowerCase()}) ${mo[2]}` : mo[3];
+      html += `<div class="opt"><span class="box"></span><span>${fmt(testo)}</span></div>`;
+    } else if (i === 0) {
+      html += `<h2>${fmt(l)}</h2>`;
+    } else {
+      html += `<p>${frasi(l)}</p>`;
+      if (l.endsWith('?') && !nextIsOpt) html += linee();
+    }
+  });
+  page.innerHTML = html || '<p class="muted">Incolla il testo della verifica a sinistra.</p>';
+}
+
+$('#vStampa').addEventListener('click', () => {
+  if (!state.pro) { apriSblocco(); return; }
+  window.print();
+});
+
+/* ---------------- Schede ---------------- */
+function mostraTab(name){
+  $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
+  $('#tab-giudizi').hidden = name !== 'giudizi';
+  $('#tab-verifiche').hidden = name !== 'verifiche';
+  if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+}
+$$('.tabs button').forEach(b => b.addEventListener('click', () => mostraTab(b.dataset.tab)));
+
+/* ---------------- Sblocco ---------------- */
+function hashCodice(s){
+  s = s.trim().toUpperCase().replace(/\s+/g, '');
+  let a = 0x811c9dc5, b = 0x9e3779b9;
+  for (const c of s) {
+    const k = c.codePointAt(0);
+    a = Math.imul(a ^ k, 0x01000193) >>> 0;
+    b = Math.imul(b ^ k, 0x85ebca6b) >>> 0;
+    b = ((b << 13) | (b >>> 19)) >>> 0;
+  }
+  return a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0');
+}
+const dlg = $('#dlgSblocca');
+function apriSblocco(){ $('#codErr').textContent = ''; dlg.showModal(); setTimeout(() => $('#codice').focus(), 50); }
+$('#btnSblocca').addEventListener('click', apriSblocco);
+$$('[data-open-sblocca]').forEach(b => b.addEventListener('click', apriSblocco));
+
+function attiva(){
+  const v = $('#codice').value;
+  if (CFG.codiceHash && hashCodice(v) === CFG.codiceHash) {
+    state.pro = true; save(); aggiornaPro(); dlg.close();
+    toast('✓ Versione completa attivata');
+  } else {
+    $('#codErr').textContent = 'Codice non valido. Controlla di averlo copiato tutto, trattini compresi.';
+  }
+}
+$('#btnCodice').addEventListener('click', attiva);
+$('#codice').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); attiva(); } });
+
+function aggiornaPro(){
+  document.body.classList.toggle('pro', state.pro);
+  const badge = $('#badge');
+  badge.textContent = state.pro ? 'Versione completa' : 'Demo';
+  badge.classList.toggle('pro', state.pro);
+  $('#btnSblocca').hidden = state.pro;
+  updateLock();
+}
+
+$$('.nGratis').forEach(el => el.textContent = CFG.alunniGratis);
+
+/* ---------------- Utilità ---------------- */
+let tt;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 1800);
+}
+async function copia(text){
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  toast('Copiato ✓');
+}
+
+/* ---------------- Avvio ---------------- */
+$('#gPeriodo').value = state.periodo;
+$('#gConcl').checked = state.concl;
+renderStuds();
+renderVf();
+aggiornaPro();
+mostraTab(location.hash === '#verifiche' ? 'verifiche' : 'giudizi');
+})();
+</script>
+<script src="acquisto.js"></script>
+</body>
+</html>
