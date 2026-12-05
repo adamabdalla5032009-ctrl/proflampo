@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProfLampo — Strumenti</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="stile.css?v=3">
+<link rel="stylesheet" href="stile.css?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231d2330'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7l1-9z' fill='%23ffd447'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1d2330">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ProfLampo">
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 </head>
 <body>
 
@@ -152,8 +152,8 @@
   <form method="dialog" class="modal">
     <h2>Sblocca ProfLampo</h2>
     <p class="muted">Giudizi per tutte le classi e verifiche DSA/BES da stampare, fino a fine anno scolastico. Pagamento unico, nessun abbonamento.</p>
-    <a class="btn btn-lampo btn-lg buy" data-buy href="#">Richiedi l'accesso a <span class="prezzo">9€</span></a>
-    <p class="small muted" style="margin:-10px 0 18px">Pagamento con bonifico: compila il modulo e ti mandiamo i dati per email. Appena arriva il bonifico ricevi il codice di attivazione.</p>
+    <a class="btn btn-wa btn-lg buy" data-buy href="https://api.whatsapp.com/send?phone=393801707367&amp;text=Ciao!%20Vorrei%20attivare%20ProfLampo%20(9%E2%82%AC).%20Come%20posso%20pagare%3F" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(7.1 7.1) scale(.41)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>Attivalo su WhatsApp · <span class="prezzo">9€</span></a>
+    <p class="small muted" style="margin:-10px 0 18px">Ti rispondiamo in chat con i dati per il bonifico. Appena arriva ricevi il codice. Preferisci l'email? <a data-contatto href="https://docs.google.com/forms/d/e/1FAIpQLSeABRum2wWrx_msEg_uoGi_MayCiL7_xdOmrcHnxQjLUqq9Bg/viewform" target="_blank" rel="noopener">Usa il modulo</a>.</p>
     <div class="or">Hai già il codice?</div>
     <div class="code-row">
       <input type="text" id="codice" placeholder="LAMPO-XXXX-XXXX" autocomplete="off" aria-label="Codice di sblocco">
@@ -170,6 +170,8 @@
 (() => {
 const CFG = Object.assign({prezzo:'9€', codiceHash:'', alunniGratis:3}, window.PROFLAMPO || {});
 const KEY = 'proflampo:v1';
+// Statistiche anonime: solo il nome dell'azione, mai i testi o i dati degli alunni.
+const conta = nome => { if (window.plConta) window.plConta(nome); };
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -385,8 +387,9 @@ studsEl.addEventListener('click', e => {
 });
 
 $('#gAdd').addEventListener('click', () => {
-  if (!state.pro && state.alunni.length >= CFG.alunniGratis) { apriSblocco(); return; }
+  if (!state.pro && state.alunni.length >= CFG.alunniGratis) { conta('app-limite-demo'); apriSblocco(); return; }
   const last = state.alunni[state.alunni.length - 1];
+  conta('app-aggiungi-alunno');
   state.alunni.push({id: state.nextId++, sigla:'', g:'M', seed: (last ? last.seed + 1 : 0), edited:false, testo:'', v:{...DEF}});
   renderStuds();
   const cards = $$('.stud', studsEl);
@@ -399,6 +402,7 @@ $('#gSvuota').addEventListener('click', () => {
   renderStuds();
 });
 $('#gCopiaTutti').addEventListener('click', () => {
+  conta('app-copia-tutti');
   copia(state.alunni.map((a, i) => `${i + 1}. ${a.sigla.trim() || 'Alunno ' + (i + 1)}\n${a.testo}`).join('\n\n'));
 });
 $('#gPeriodo').addEventListener('change', e => { state.periodo = e.target.value; renderStuds(); });
@@ -474,7 +478,8 @@ function renderVf(){
 }
 
 $('#vStampa').addEventListener('click', () => {
-  if (!state.pro) { apriSblocco(); return; }
+  if (!state.pro) { conta('app-stampa-demo'); apriSblocco(); return; }
+  conta('app-stampa');
   window.print();
 });
 
@@ -485,7 +490,7 @@ function mostraTab(name){
   $('#tab-verifiche').hidden = name !== 'verifiche';
   if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
 }
-$$('.tabs button').forEach(b => b.addEventListener('click', () => mostraTab(b.dataset.tab)));
+$$('.tabs button').forEach(b => b.addEventListener('click', () => { conta('app-scheda-' + b.dataset.tab); mostraTab(b.dataset.tab); }));
 
 /* ---------------- Sblocco ---------------- */
 function hashCodice(s){
@@ -501,13 +506,14 @@ function hashCodice(s){
 }
 const dlg = $('#dlgSblocca');
 function apriSblocco(){ $('#codErr').textContent = ''; dlg.showModal(); setTimeout(() => $('#codice').focus(), 50); }
-$('#btnSblocca').addEventListener('click', apriSblocco);
+$('#btnSblocca').addEventListener('click', () => { conta('app-apri-sblocca'); apriSblocco(); });
 $$('[data-open-sblocca]').forEach(b => b.addEventListener('click', apriSblocco));
 
 function attiva(){
   const v = $('#codice').value;
   if (CFG.codiceHash && hashCodice(v) === CFG.codiceHash) {
     state.pro = true; save(); aggiornaPro(); dlg.close();
+    conta('app-codice-attivato');
     toast('✓ Versione completa attivata');
   } else {
     $('#codErr').textContent = 'Codice non valido. Controlla di averlo copiato tutto, trattini compresi.';
@@ -552,6 +558,6 @@ mostraTab(location.hash === '#verifiche' ? 'verifiche' : 'giudizi');
 })();
 </script>
 <a class="wa-fab" data-whatsapp href="https://api.whatsapp.com/send?phone=393801707367&amp;text=Ciao!%20Ho%20una%20domanda%20su%20ProfLampo%3A%20" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(7.1 7.1) scale(.41)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg><span>Scrivici</span></a>
-<script src="acquisto.js?v=3"></script>
+<script src="acquisto.js?v=4"></script>
 </body>
 </html>

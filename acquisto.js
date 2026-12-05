@@ -12,8 +12,8 @@
   const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(ua));
   const installata = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
-  /* Richiesta accesso (modulo Google) */
-  $$('[data-buy], [data-contatto]').forEach(a => { if (link) fuori(a, link); });
+  /* Modulo Google (alternativa via email) */
+  $$('[data-contatto]').forEach(a => { if (link) fuori(a, link); });
   $$('.prezzo').forEach(el => el.textContent = CFG.prezzo || '9€');
 
   /* WhatsApp: sul telefono apre l'app, sul computer WhatsApp Web */
@@ -26,6 +26,7 @@
     return `${so} · ${br}${installata ? ' · app installata' : ''}`;
   };
   if (wa) {
+    $$('[data-buy]').forEach(a => fuori(a, waLink(`Ciao! Vorrei attivare ProfLampo (${CFG.prezzo || '9€'}). Come posso pagare?`)));
     $$('[data-whatsapp]').forEach(a => fuori(a, waLink('Ciao! Ho una domanda su ProfLampo: ')));
     $$('[data-segnala]').forEach(a => {
       const aggiorna = () => {
@@ -54,6 +55,24 @@
     if (r.outcome === 'accepted') btnInst.forEach(x => x.hidden = true);
   }));
   window.addEventListener('appinstalled', () => btnInst.forEach(x => x.hidden = true));
+
+  /* Statistiche anonime (GoatCounter): solo visite e clic sui pulsanti, nessun cookie,
+     nessun dato degli alunni. Si attivano scrivendo il codice in config.js (campo "statistiche"). */
+  const sito = (CFG.statistiche || '').trim();
+  const locale = /^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === 'file:';
+  window.plConta = nome => {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: nome, title: nome, event: true}); } catch {}
+  };
+  if (sito && !locale) {
+    const sc = document.createElement('script');
+    sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+    sc.dataset.goatcounter = `https://${sito}.goatcounter.com/count`;
+    document.head.appendChild(sc);
+  }
+  const conta = [['[data-buy]', 'clic-attiva-whatsapp'], ['[data-contatto]', 'clic-modulo'], ['[data-whatsapp]', 'clic-scrivici'],
+                 ['[data-segnala]', 'clic-segnala'], ['[data-installa]', 'clic-installa'], ['a[href^="app.html"]', 'clic-apri-strumento'],
+                 ['a[href^="guida.html"]', 'clic-guida']];
+  conta.forEach(([sel, nome]) => $$(sel).forEach(a => a.addEventListener('click', () => window.plConta(nome))));
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
