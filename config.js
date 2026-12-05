@@ -21,7 +21,7 @@ window.PROFLAMPO = {
   // Statistiche anonime delle visite (GoatCounter, gratis, senza cookie).
   // È il codice scelto quando hai creato l'account: le vedi su https://proflampo.goatcounter.com
   // Lascia "" per spegnerle.
-  statistiche: "",
+  statistiche: "proflampo",
 
   // Quanti alunni si possono usare gratis nella demo.
   alunniGratis: 3
