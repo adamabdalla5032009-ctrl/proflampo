@@ -184,7 +184,6 @@ dialog::backdrop{background:rgba(20,25,40,.45)}
 .foot-links a{color:var(--muted)}
 .aiuto{margin-top:34px;padding:18px 20px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
 .aiuto p{margin:0;flex:1;min-width:200px}
-.app-help{font-size:14px;font-weight:600;white-space:nowrap}
 
 /* ================= GUIDA ================= */
 .g-wrap{max-width:860px}
@@ -238,7 +237,6 @@ dialog::backdrop{background:rgba(20,25,40,.45)}
 @media (max-width:600px){
   .wa-fab{padding:14px;right:14px;bottom:14px}
   .wa-fab span{display:none}
-  .app-help .txt{display:none}
 }
 
 /* Stampa: solo il foglio della verifica */
