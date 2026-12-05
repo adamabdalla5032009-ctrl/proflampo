@@ -14,6 +14,10 @@ window.PROFLAMPO = {
   // Per cambiarlo chiedi a Claude di generarne uno nuovo.
   codiceHash: "83550cf91278a84b",
 
+  // Numero WhatsApp per il pulsante "Scrivici" e per le segnalazioni
+  // (formato internazionale, solo cifre, senza + e senza spazi).
+  whatsapp: "393801707367",
+
   // Quanti alunni si possono usare gratis nella demo.
   alunniGratis: 3
 };

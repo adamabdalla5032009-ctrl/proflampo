@@ -1,16 +1,62 @@
-// Collega i pulsanti "Richiedi l'accesso" e i link di contatto al modulo in config.js
+// ProfLampo — pulsanti comuni a tutte le pagine:
+// richiesta accesso, WhatsApp, segnala un problema, installa come app.
 (() => {
   const CFG = window.PROFLAMPO || {};
   const link = CFG.linkRichiesta || '';
+  const wa = (CFG.whatsapp || '').replace(/\D/g, '');
+  const $$ = s => [...document.querySelectorAll(s)];
+  const apriFuori = (a, href) => { a.href = href; a.target = '_blank'; a.rel = 'noopener'; };
 
-  document.querySelectorAll('[data-buy], [data-contatto]').forEach(a => {
-    if (link) {
-      a.href = link;
-      a.target = '_blank';
-      a.rel = 'noopener';
-    } else {
-      a.addEventListener('click', e => { e.preventDefault(); alert('Il modulo di richiesta non è ancora configurato (file config.js).'); });
-    }
+  /* Richiesta accesso (modulo Google) */
+  $$('[data-buy], [data-contatto]').forEach(a => {
+    if (link) apriFuori(a, link);
+    else a.addEventListener('click', e => { e.preventDefault(); alert('Il modulo di richiesta non è ancora configurato (file config.js).'); });
   });
-  document.querySelectorAll('.prezzo').forEach(el => el.textContent = CFG.prezzo || '9€');
+  $$('.prezzo').forEach(el => el.textContent = CFG.prezzo || '9€');
+
+  /* WhatsApp */
+  const waLink = testo => `https://wa.me/${wa}?text=${encodeURIComponent(testo)}`;
+  const dispositivo = () => {
+    const ua = navigator.userAgent;
+    const so = /iPhone|iPad|iPod/.test(ua) ? 'iPhone/iPad' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'altro';
+    const br = /Edg\//.test(ua) ? 'Edge' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /FxiOS|Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'altro';
+    return `${so} · ${br}${matchMedia('(display-mode: standalone)').matches ? ' · app installata' : ''}`;
+  };
+  $$('[data-whatsapp]').forEach(a => {
+    if (!wa) { a.hidden = true; return; }
+    apriFuori(a, waLink('Ciao! Ho una domanda su ProfLampo: '));
+  });
+  $$('[data-segnala]').forEach(a => {
+    if (!wa) { if (link) apriFuori(a, link); else a.hidden = true; return; }
+    const aggiorna = () => {
+      const pagina = location.pathname.split('/').pop() || 'index.html';
+      apriFuori(a, waLink(`Segnalo un problema su ProfLampo\n\nPagina: ${pagina}${location.hash}\nDispositivo: ${dispositivo()}\n\nCosa è successo: `));
+    };
+    aggiorna();
+    a.addEventListener('click', aggiorna); // aggiorna la scheda aperta (es. #verifiche)
+  });
+
+  /* Installa come app */
+  const installata = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let richiesta = null;
+  const btnInst = $$('[data-installa]');
+  if (installata) btnInst.forEach(b => b.hidden = true);
+  // I pulsanti data-installa="prompt" compaiono solo dove il browser sa installare da solo (Android, Chrome, Edge);
+  // gli altri portano alla guida, che spiega i passaggi (es. iPhone: Condividi → Aggiungi alla schermata Home).
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); richiesta = e;
+    if (!installata) $$('[data-installa="prompt"]').forEach(b => b.hidden = false);
+  });
+  btnInst.forEach(b => b.addEventListener('click', async e => {
+    if (!richiesta) return; // nessun prompt disponibile: il link porta alla guida
+    e.preventDefault();
+    richiesta.prompt();
+    const r = await richiesta.userChoice; richiesta = null;
+    if (r.outcome === 'accepted') btnInst.forEach(x => x.hidden = true);
+  }));
+  window.addEventListener('appinstalled', () => btnInst.forEach(x => x.hidden = true));
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
 })();

@@ -7,6 +7,11 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="stile.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231d2330'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7l1-9z' fill='%23ffd447'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1d2330">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ProfLampo">
 <script src="config.js"></script>
 </head>
 <body>
@@ -19,6 +24,7 @@
       <button role="tab" data-tab="verifiche" aria-selected="false">Verifiche DSA/BES</button>
     </nav>
     <div class="status">
+      <a class="app-help" href="guida.html" title="Guida">❓<span class="txt"> Guida</span></a>
       <span id="badge" class="badge">Demo</span>
       <button id="btnSblocca" class="btn btn-lampo btn-sm">Sblocca tutto</button>
     </div>
@@ -32,7 +38,7 @@
     <div class="panel-head">
       <div>
         <h1>Giudizi globali</h1>
-        <p>Scegli i livelli di ogni alunno: il giudizio si scrive da solo. Puoi modificarlo a mano prima di copiarlo nel registro.</p>
+        <p>Scegli i livelli di ogni alunno: il giudizio si scrive da solo. Puoi modificarlo a mano prima di copiarlo nel registro. <a href="guida.html#giudizi">Come funziona?</a></p>
       </div>
     </div>
 
@@ -67,7 +73,7 @@
     <div class="panel-head">
       <div>
         <h1>Verifiche ad alta leggibilità</h1>
-        <p>Incolla la verifica: ottieni subito la versione per alunni DSA/BES, pronta da stampare o salvare in PDF.</p>
+        <p>Incolla la verifica: ottieni subito la versione per alunni DSA/BES, pronta da stampare o salvare in PDF. <a href="guida.html#verifiche">Come funziona?</a></p>
       </div>
       <button class="btn btn-primary no-print" id="vStampa">🖨️ Stampa / Salva PDF</button>
     </div>
@@ -132,6 +138,13 @@
       </div>
     </div>
   </section>
+  <div class="aiuto card">
+    <p><strong>Serve aiuto?</strong> <span class="muted">Leggi la guida, scrivici o installa ProfLampo sul telefono.</span></p>
+    <a class="btn btn-ghost btn-sm" href="guida.html">📖 Guida</a>
+    <a class="btn btn-ghost btn-sm" data-installa href="guida.html#installa">📲 Installa come app</a>
+    <a class="btn btn-ghost btn-sm" data-segnala href="#">🐞 Segnala un problema</a>
+    <a class="btn btn-wa btn-sm" data-whatsapp href="#"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(7.1 7.1) scale(.41)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>Scrivici</a>
+  </div>
 </main>
 
 <!-- ================= SBLOCCO ================= -->
@@ -538,6 +551,7 @@ aggiornaPro();
 mostraTab(location.hash === '#verifiche' ? 'verifiche' : 'giudizi');
 })();
 </script>
+<a class="wa-fab" data-whatsapp href="#" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(7.1 7.1) scale(.41)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg><span>Scrivici</span></a>
 <script src="acquisto.js"></script>
 </body>
 </html>
