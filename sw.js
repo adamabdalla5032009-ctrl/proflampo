@@ -1,6 +1,6 @@
 // ProfLampo — permette di aprire l'app anche senza internet.
 // Prima prova la rete (così vedi sempre la versione più nuova), se non c'è usa la copia salvata.
-const CACHE = 'proflampo-v2';
+const CACHE = 'proflampo-v3';
 const FILES = ['./', 'index.html', 'app.html', 'guida.html', 'stile.css', 'config.js', 'acquisto.js',
   'manifest.webmanifest', 'icona-192.png', 'icona-512.png', 'apple-touch-icon.png'];
 
@@ -16,7 +16,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req).then(res => {
+    fetch(req, {cache: 'no-cache'}).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req, {ignoreSearch: true})

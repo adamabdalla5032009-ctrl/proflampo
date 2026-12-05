@@ -1,54 +1,53 @@
 // ProfLampo — pulsanti comuni a tutte le pagine:
 // richiesta accesso, WhatsApp, segnala un problema, installa come app.
+// I link WhatsApp funzionano anche senza questo file (sono già scritti nell'HTML):
+// qui vengono solo migliorati (numero da config.js, dati del dispositivo, WhatsApp Web su computer).
 (() => {
   const CFG = window.PROFLAMPO || {};
   const link = CFG.linkRichiesta || '';
   const wa = (CFG.whatsapp || '').replace(/\D/g, '');
   const $$ = s => [...document.querySelectorAll(s)];
-  const apriFuori = (a, href) => { a.href = href; a.target = '_blank'; a.rel = 'noopener'; };
+  const fuori = (a, href) => { a.href = href; a.target = '_blank'; a.rel = 'noopener'; };
+  const ua = navigator.userAgent;
+  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(ua));
+  const installata = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
   /* Richiesta accesso (modulo Google) */
-  $$('[data-buy], [data-contatto]').forEach(a => {
-    if (link) apriFuori(a, link);
-    else a.addEventListener('click', e => { e.preventDefault(); alert('Il modulo di richiesta non è ancora configurato (file config.js).'); });
-  });
+  $$('[data-buy], [data-contatto]').forEach(a => { if (link) fuori(a, link); });
   $$('.prezzo').forEach(el => el.textContent = CFG.prezzo || '9€');
 
-  /* WhatsApp */
-  const waLink = testo => `https://wa.me/${wa}?text=${encodeURIComponent(testo)}`;
+  /* WhatsApp: sul telefono apre l'app, sul computer WhatsApp Web */
+  const waLink = testo => mobile
+    ? `https://api.whatsapp.com/send?phone=${wa}&text=${encodeURIComponent(testo)}`
+    : `https://web.whatsapp.com/send?phone=${wa}&text=${encodeURIComponent(testo)}`;
   const dispositivo = () => {
-    const ua = navigator.userAgent;
-    const so = /iPhone|iPad|iPod/.test(ua) ? 'iPhone/iPad' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'altro';
+    const so = /iPhone|iPad|iPod/.test(ua) || (mobile && /Mac/.test(ua)) ? 'iPhone/iPad' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'altro';
     const br = /Edg\//.test(ua) ? 'Edge' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /FxiOS|Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'altro';
-    return `${so} · ${br}${matchMedia('(display-mode: standalone)').matches ? ' · app installata' : ''}`;
+    return `${so} · ${br}${installata ? ' · app installata' : ''}`;
   };
-  $$('[data-whatsapp]').forEach(a => {
-    if (!wa) { a.hidden = true; return; }
-    apriFuori(a, waLink('Ciao! Ho una domanda su ProfLampo: '));
-  });
-  $$('[data-segnala]').forEach(a => {
-    if (!wa) { if (link) apriFuori(a, link); else a.hidden = true; return; }
-    const aggiorna = () => {
-      const pagina = location.pathname.split('/').pop() || 'index.html';
-      apriFuori(a, waLink(`Segnalo un problema su ProfLampo\n\nPagina: ${pagina}${location.hash}\nDispositivo: ${dispositivo()}\n\nCosa è successo: `));
-    };
-    aggiorna();
-    a.addEventListener('click', aggiorna); // aggiorna la scheda aperta (es. #verifiche)
-  });
+  if (wa) {
+    $$('[data-whatsapp]').forEach(a => fuori(a, waLink('Ciao! Ho una domanda su ProfLampo: ')));
+    $$('[data-segnala]').forEach(a => {
+      const aggiorna = () => {
+        const pagina = (location.pathname.split('/').pop() || 'index.html') + location.hash;
+        fuori(a, waLink(`Segnalo un problema su ProfLampo\n\nPagina: ${pagina}\nDispositivo: ${dispositivo()}\n\nCosa è successo: `));
+      };
+      aggiorna();
+      a.addEventListener('click', aggiorna); // aggiorna la scheda aperta (es. #verifiche)
+    });
+  }
 
   /* Installa come app */
-  const installata = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  let richiesta = null;
   const btnInst = $$('[data-installa]');
   if (installata) btnInst.forEach(b => b.hidden = true);
-  // I pulsanti data-installa="prompt" compaiono solo dove il browser sa installare da solo (Android, Chrome, Edge);
-  // gli altri portano alla guida, che spiega i passaggi (es. iPhone: Condividi → Aggiungi alla schermata Home).
+  let richiesta = null;
+  // data-installa="prompt": compare solo dove il browser sa installare da solo (Android, Chrome, Edge).
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault(); richiesta = e;
     if (!installata) $$('[data-installa="prompt"]').forEach(b => b.hidden = false);
   });
   btnInst.forEach(b => b.addEventListener('click', async e => {
-    if (!richiesta) return; // nessun prompt disponibile: il link porta alla guida
+    if (!richiesta) return; // niente prompt: il link porta alla guida
     e.preventDefault();
     richiesta.prompt();
     const r = await richiesta.userChoice; richiesta = null;
