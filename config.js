@@ -2,11 +2,11 @@
 //  IMPOSTAZIONI DI PROFLAMPO — modifica solo questo file
 // ============================================================
 window.PROFLAMPO = {
-  // L'email a cui i docenti scrivono per acquistare (pagamento con bonifico).
-  // Compare in chiaro sul sito.
-  email: "TUA_EMAIL@esempio.it",
+  // Il Modulo Google dove i docenti chiedono l'accesso (pagamento con bonifico)
+  // o ti scrivono domande e suggerimenti.
+  linkRichiesta: "https://docs.google.com/forms/d/e/1FAIpQLSeABRum2wWrx_msEg_uoGi_MayCiL7_xdOmrcHnxQjLUqq9Bg/viewform",
 
-  // Prezzo mostrato nel sito e nell'email di richiesta.
+  // Prezzo mostrato nel sito.
   prezzo: "9€",
 
   // Impronta del codice di sblocco (NON il codice in chiaro).
