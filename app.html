@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProfLampo — Strumenti</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="stile.css?v=4">
+<link rel="stylesheet" href="stile.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231d2330'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7l1-9z' fill='%23ffd447'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1d2330">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ProfLampo">
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 </head>
 <body>
 
@@ -32,6 +32,18 @@
 </header>
 
 <main class="app wrap">
+
+  <!-- Solo sui telefoni: invito a riaprire lo strumento dal computer -->
+  <div class="pc-banner card" id="pcBanner" hidden>
+    <button type="button" class="icon-btn pc-close" id="pcClose" aria-label="Chiudi">×</button>
+    <p><strong>📱 Sei sul telefono?</strong> I giudizi si scrivono meglio al computer. Mandati il link e ritrovalo quando apri il PC.</p>
+    <div class="pc-btns">
+      <button type="button" class="btn btn-primary btn-sm" id="pcShare" hidden>📩 Mandati il link</button>
+      <a class="btn btn-wa btn-sm" id="pcWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+      <a class="btn btn-ghost btn-sm" id="pcMail" href="#">✉️ Email</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="pcCopy">🔗 Copia link</button>
+    </div>
+  </div>
 
   <!-- ================= GIUDIZI ================= -->
   <section id="tab-giudizi" role="tabpanel">
@@ -548,6 +560,36 @@ async function copia(text){
   toast('Copiato ✓');
 }
 
+/* ---------------- Telefono: mandati il link per il computer ---------------- */
+(() => {
+  const KEY_PC = 'proflampo:bannerPc';
+  const ua = navigator.userAgent;
+  const telefono = /Android|iPhone|iPod|Mobile/i.test(ua) && innerWidth < 900;
+  const installata = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let chiuso = false; try { chiuso = localStorage.getItem(KEY_PC) === '1'; } catch {}
+  if (!telefono || installata || chiuso) return;
+  const url = location.origin + location.pathname;
+  const testo = 'ProfLampo: giudizi e verifiche DSA. Da aprire al computer: ' + url;
+  const b = $('#pcBanner');
+  b.hidden = false;
+  $('#pcWa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(testo);
+  $('#pcMail').href = 'mailto:?subject=' + encodeURIComponent('ProfLampo: da aprire al computer') + '&body=' + encodeURIComponent(testo);
+  if (navigator.share) {
+    $('#pcShare').hidden = false;
+    $('#pcShare').addEventListener('click', async () => {
+      conta('app-pc-condividi');
+      try { await navigator.share({title: 'ProfLampo', text: 'Da aprire al computer', url}); } catch {}
+    });
+  }
+  $('#pcWa').addEventListener('click', () => conta('app-pc-whatsapp'));
+  $('#pcMail').addEventListener('click', () => conta('app-pc-email'));
+  $('#pcCopy').addEventListener('click', () => { conta('app-pc-copia'); copia(url); });
+  $('#pcClose').addEventListener('click', () => {
+    conta('app-pc-chiudi'); b.hidden = true;
+    try { localStorage.setItem(KEY_PC, '1'); } catch {}
+  });
+})();
+
 /* ---------------- Avvio ---------------- */
 $('#gPeriodo').value = state.periodo;
 $('#gConcl').checked = state.concl;
@@ -558,6 +600,6 @@ mostraTab(location.hash === '#verifiche' ? 'verifiche' : 'giudizi');
 })();
 </script>
 <a class="wa-fab" data-whatsapp href="https://api.whatsapp.com/send?phone=393801707367&amp;text=Ciao!%20Ho%20una%20domanda%20su%20ProfLampo%3A%20" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(7.1 7.1) scale(.41)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg><span>Scrivici</span></a>
-<script src="acquisto.js?v=4"></script>
+<script src="acquisto.js?v=5"></script>
 </body>
 </html>
