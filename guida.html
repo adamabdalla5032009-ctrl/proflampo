@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guida — ProfLampo</title>
 <meta name="description" content="Come usare ProfLampo: giudizi globali, verifiche DSA/BES, installazione come app su iPhone, Android e computer, codice di sblocco.">
-<link rel="stylesheet" href="stile.css?v=5">
+<link rel="stylesheet" href="stile.css?v=6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231d2330'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7l1-9z' fill='%23ffd447'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1d2330">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ProfLampo">
-<script src="config.js?v=5"></script>
+<script src="config.js?v=6"></script>
 </head>
 <body>
 
@@ -37,6 +37,7 @@
   <!-- GIUDIZI -->
   <section class="card g-sec" id="giudizi">
     <div class="g-head"><span class="e">📝</span><div><h2>Giudizi globali</h2><p>Scheda “Giudizi” dello strumento</p></div></div>
+    <div class="g-demo">
     <ol class="steps">
       <li><div><b>Scegli il periodo</b><span>Primo periodo o fine anno, e se vuoi la frase conclusiva.</span></div></li>
       <li><div><b>Aggiungi l'alunno</b><span>Scrivi una sigla (es. <code>M.R.</code>) e tocca Alunno o Alunna.</span></div></li>
@@ -44,18 +45,23 @@
       <li><div><b>Sistema il testo, se vuoi</b><span>Tocca “↻ Altra versione” per altre frasi, oppure scrivi direttamente nel riquadro.</span></div></li>
       <li><div><b>Copia e incolla nel registro</b><span>“Copia” per un alunno, “Copia tutti i giudizi” per la classe intera.</span></div></li>
     </ol>
+      <figure class="g-gif"><img src="demo-giudizi.gif" width="540" height="720" loading="lazy" alt="Animazione: si scelgono le voci dai menu e il giudizio globale si scrive da solo, poi si copia"><figcaption>Guarda come funziona</figcaption></figure>
+    </div>
     <p class="tip warn"><span>🔒</span><span>Usa sigle, non nomi. Tutto resta salvato solo su questo dispositivo.</span></p>
   </section>
 
   <!-- VERIFICHE -->
   <section class="card g-sec" id="verifiche">
     <div class="g-head"><span class="e">🔤</span><div><h2>Verifiche ad alta leggibilità</h2><p>Scheda “Verifiche DSA/BES” dello strumento</p></div></div>
+    <div class="g-demo">
     <ol class="steps">
       <li><div><b>Incolla il testo della verifica</b><span>A destra vedi subito la versione adattata.</span></div></li>
       <li><div><b>Regola l'aspetto</b><span>Carattere, dimensione, interlinea, una frase per riga, stampato maiuscolo.</span></div></li>
       <li><div><b>Scrivi le parole chiave</b><span>Separate da virgola: diventano in grassetto in tutta la verifica.</span></div></li>
       <li><div><b>Stampa o salva in PDF</b><span>Tocca “🖨️ Stampa / Salva PDF” e scegli la stampante o “Salva come PDF”.</span></div></li>
     </ol>
+      <figure class="g-gif"><img src="demo-verifiche.gif" width="540" height="720" loading="lazy" alt="Animazione: una verifica incollata diventa ad alta leggibilità, con parole chiave in grassetto, righe e caselle"><figcaption>Guarda come funziona</figcaption></figure>
+    </div>
     <h3 class="g-sub">Come scrivere il testo</h3>
     <table class="mappa">
       <tr><th>Nel testo scrivi</th><th>Nella verifica diventa</th></tr>
@@ -162,6 +168,6 @@
   mostra(ios ? 'ios' : /Android/.test(ua) ? 'android' : 'pc');
 })();
 </script>
-<script src="acquisto.js?v=5"></script>
+<script src="acquisto.js?v=6"></script>
 </body>
 </html>

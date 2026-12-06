@@ -254,6 +254,16 @@ dialog::backdrop{background:rgba(20,25,40,.45)}
   .stud .dims{order:4;margin-bottom:0}
 }
 
+/* GIF dimostrative nella guida */
+.g-demo{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px;align-items:start}
+.g-gif{margin:0;text-align:center}
+.g-gif img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);background:#1d2330}
+.g-gif figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+@media (max-width:760px){
+  .g-demo{grid-template-columns:1fr}
+  .g-gif{order:-1;max-width:330px;margin:0 auto 6px}
+}
+
 /* Stampa: solo il foglio della verifica */
 @media print{
   @page{size:A4;margin:16mm}
