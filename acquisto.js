@@ -12,6 +12,18 @@
   const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(ua));
   const installata = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
+  /* Prezzo di lancio con scadenza */
+  const fine = CFG.scadenzaLancio ? new Date(CFG.scadenzaLancio + 'T23:59:59') : null;
+  const lancio = !!fine && new Date() <= fine;
+  if (fine && !lancio && CFG.prezzoDopo) CFG.prezzo = CFG.prezzoDopo;
+  $$('[data-lancio]').forEach(el => el.hidden = !lancio);
+  $$('.prezzo-dopo').forEach(el => el.textContent = CFG.prezzoDopo || '');
+  if (fine) $$('.scadenza').forEach(el => el.textContent = fine.toLocaleDateString('it-IT', {day: 'numeric', month: 'long'}));
+  if (lancio) {
+    const giorni = Math.ceil((fine - new Date()) / 86400000);
+    $$('[data-countdown]').forEach(el => el.textContent = giorni <= 1 ? 'ultimo giorno!' : `mancano ${giorni} giorni`);
+  }
+
   /* Modulo Google (alternativa via email) */
   $$('[data-contatto]').forEach(a => { if (link) fuori(a, link); });
   $$('.prezzo').forEach(el => el.textContent = CFG.prezzo || '9€');

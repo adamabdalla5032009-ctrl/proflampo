@@ -7,14 +7,14 @@
 <meta name="description" content="Lo strumento per docenti: scrivi i giudizi globali di tutta la classe e prepara verifiche ad alta leggibilità per alunni DSA/BES. Funziona nel browser, i dati restano sul tuo computer.">
 <meta property="og:title" content="ProfLampo — Giudizi e verifiche DSA in pochi minuti">
 <meta property="og:description" content="Giudizi globali per tutta la classe e verifiche ad alta leggibilità per DSA/BES. Provalo gratis.">
-<link rel="stylesheet" href="stile.css?v=6">
+<link rel="stylesheet" href="stile.css?v=7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231d2330'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7l1-9z' fill='%23ffd447'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1d2330">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ProfLampo">
-<script src="config.js?v=6"></script>
+<script src="config.js?v=7"></script>
 </head>
 <body>
 
@@ -110,8 +110,9 @@
   <div class="wrap">
     <h2 style="text-align:center">Un prezzo, tutto l'anno</h2>
     <div class="card price" style="margin-top:22px">
-      <span class="badge">Prezzo di lancio</span>
-      <div style="margin:14px 0 4px"><span class="amount">9€</span><span class="old">15€</span></div>
+      <span class="badge" data-lancio>🔥 Prezzo di lancio · <span data-countdown>fino al 31 dicembre</span></span>
+      <div style="margin:14px 0 4px"><span class="amount prezzo">9€</span><span class="old prezzo-dopo" data-lancio>15€</span></div>
+      <p class="lancio-note" data-lancio>Fino al <span class="scadenza">31 dicembre</span>, poi <span class="prezzo-dopo">15€</span>.</p>
       <p class="muted" style="margin:0">pagamento unico · nessun abbonamento</p>
       <ul>
         <li>Giudizi illimitati, per tutte le tue classi</li>
@@ -131,7 +132,7 @@
     <h2>Domande frequenti</h2>
     <details><summary>Devo installare qualcosa?</summary><p>No. ProfLampo si apre nel browser, su computer, tablet o telefono. Se vuoi puoi aggiungerlo alla schermata Home e usarlo come un'app, anche senza internet: su iPhone basta Safari → Condividi → "Aggiungi alla schermata Home". <a href="guida.html#installa">Vedi come si fa</a>. Per stampare le verifiche ti consigliamo il computer.</p></details>
     <details><summary>C'è una guida per iniziare?</summary><p>Sì: la <a href="guida.html">guida rapida</a> spiega in cinque minuti giudizi, verifiche, codice di sblocco e installazione sul telefono.</p></details>
-    <details><summary>Cosa posso fare con la demo gratuita?</summary><p>Puoi scrivere i giudizi per 3 alunni e vedere l'anteprima delle verifiche adattate. Con il codice sblocchi la classe intera e la stampa.</p></details>
+    <details><summary>Cosa posso fare con la demo gratuita?</summary><p>Puoi provare i giudizi con 3 alunni e copiarne fino a 3, e vedere l'anteprima delle verifiche adattate. Con il codice sblocchi la classe intera e la stampa.</p></details>
     <details><summary>I giudizi sono tutti uguali?</summary><p>No. Ogni voce ha più formulazioni e alunni vicini ricevono frasi diverse. Con "Altra versione" ne ottieni un'altra, e puoi sempre modificare il testo a mano.</p></details>
     <details><summary>Dove finiscono i dati degli alunni?</summary><p>Da nessuna parte: restano salvati solo nel browser del tuo dispositivo. Non chiediamo nomi e i testi non vengono mai inviati. Contiamo solo le visite al sito, in forma anonima e senza cookie, per capire cosa migliorare.</p></details>
     <details><summary>Come ricevo il codice dopo il pagamento?</summary><p>Tocca "Attivalo su WhatsApp": si apre la chat con un messaggio già pronto e ti rispondiamo con i dati per il bonifico. Appena il pagamento arriva ti mandiamo il codice di attivazione, che inserisci con il pulsante "Sblocca tutto". Con il bonifico istantaneo di solito basta qualche ora. Se preferisci l'email, <a data-contatto href="https://docs.google.com/forms/d/e/1FAIpQLSeABRum2wWrx_msEg_uoGi_MayCiL7_xdOmrcHnxQjLUqq9Bg/viewform" target="_blank" rel="noopener">usa il modulo</a>.</p></details>
@@ -153,6 +154,6 @@
 
 <a class="wa-fab" data-whatsapp href="https://api.whatsapp.com/send?phone=393801707367&amp;text=Ciao!%20Ho%20una%20domanda%20su%20ProfLampo%3A%20" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(7.1 7.1) scale(.41)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg><span>Scrivici</span></a>
 
-<script src="acquisto.js?v=6"></script>
+<script src="acquisto.js?v=7"></script>
 </body>
 </html>

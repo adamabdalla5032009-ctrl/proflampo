@@ -6,8 +6,13 @@ window.PROFLAMPO = {
   // (Il pulsante principale "Attivalo su WhatsApp" usa il numero qui sotto.)
   linkRichiesta: "https://docs.google.com/forms/d/e/1FAIpQLSeABRum2wWrx_msEg_uoGi_MayCiL7_xdOmrcHnxQjLUqq9Bg/viewform",
 
-  // Prezzo mostrato nel sito.
+  // Prezzo mostrato nel sito (prezzo di lancio).
   prezzo: "9€",
+
+  // Fine del prezzo di lancio (anno-mese-giorno). Dal giorno dopo il sito
+  // mostra da solo "prezzoDopo". Lascia "" per togliere la scadenza.
+  scadenzaLancio: "2026-12-31",
+  prezzoDopo: "15€",
 
   // Impronta del codice di sblocco (NON il codice in chiaro).
   // Il codice in chiaro è nella guida, nella cartella "materiale".
@@ -23,6 +28,7 @@ window.PROFLAMPO = {
   // Lascia "" per spegnerle.
   statistiche: "proflampo",
 
-  // Quanti alunni si possono usare gratis nella demo.
+  // Quanti alunni si possono usare gratis nella demo
+  // e quanti giudizi si possono copiare in tutto con la demo.
   alunniGratis: 3
 };
