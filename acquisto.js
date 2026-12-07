@@ -50,6 +50,15 @@
     });
   }
 
+  /* PayPal.me: l'importo segue il prezzo attuale (es. 9EUR, dopo la scadenza 15EUR) */
+  const pp = (CFG.paypal || '').trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+  const importo = (CFG.prezzo || '9€').replace(',', '.').replace(/[^\d.]/g, '');
+  $$('[data-paypal]').forEach(a => {
+    if (!pp) { (a.closest('li') || a).hidden = true; return; }
+    fuori(a, `https://${pp}/${importo}EUR`);
+  });
+  if (wa) $$('[data-pagato]').forEach(a => fuori(a, waLink('Ciao! Ho appena pagato ProfLampo con PayPal. Il nome sul pagamento è: ')));
+
   /* Installa come app */
   const btnInst = $$('[data-installa]');
   if (installata) btnInst.forEach(b => b.hidden = true);
@@ -81,7 +90,7 @@
     sc.dataset.goatcounter = `https://${sito}.goatcounter.com/count`;
     document.head.appendChild(sc);
   }
-  const conta = [['[data-buy]', 'clic-attiva-whatsapp'], ['[data-contatto]', 'clic-modulo'], ['[data-whatsapp]', 'clic-scrivici'],
+  const conta = [['[data-paypal]', 'clic-paypal'], ['[data-pagato]', 'clic-pagato-whatsapp'], ['[data-buy]', 'clic-attiva-whatsapp'], ['[data-contatto]', 'clic-modulo'], ['[data-whatsapp]', 'clic-scrivici'],
                  ['[data-segnala]', 'clic-segnala'], ['[data-installa]', 'clic-installa'], ['a[href^="app.html"]', 'clic-apri-strumento'],
                  ['a[href^="guida.html"]', 'clic-guida']];
   conta.forEach(([sel, nome]) => $$(sel).forEach(a => a.addEventListener('click', () => window.plConta(nome))));

@@ -14,6 +14,10 @@ window.PROFLAMPO = {
   scadenzaLancio: "2026-12-31",
   prezzoDopo: "15€",
 
+  // Il tuo link PayPal.me: il pulsante "Paga subito con PayPal" aggiunge da solo l'importo.
+  // Lascia "" per togliere il pulsante.
+  paypal: "paypal.me/AdamAbdalla7",
+
   // Impronta del codice di sblocco (NON il codice in chiaro).
   // Il codice in chiaro è nella guida, nella cartella "materiale".
   // Per cambiarlo chiedi a Claude di generarne uno nuovo.

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProfLampo — Strumenti</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="stile.css?v=7">
+<link rel="stylesheet" href="stile.css?v=8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231d2330'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7l1-9z' fill='%23ffd447'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1d2330">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ProfLampo">
-<script src="config.js?v=7"></script>
+<script src="config.js?v=8"></script>
 </head>
 <body>
 
@@ -180,8 +180,9 @@
     <p class="dlg-motivo" id="dlgMotivo" hidden></p>
     <p class="lancio-note" data-lancio>🔥 <span class="prezzo">9€</span> fino al <span class="scadenza">31 dicembre</span>, poi <span class="prezzo-dopo">15€</span> · <strong data-countdown></strong></p>
     <p class="muted">Giudizi per tutte le classi e verifiche DSA/BES da stampare, fino a fine anno scolastico. Pagamento unico, nessun abbonamento.</p>
-    <a class="btn btn-wa btn-lg buy" data-buy href="https://api.whatsapp.com/send?phone=393801707367&amp;text=Ciao!%20Vorrei%20attivare%20ProfLampo%20(9%E2%82%AC).%20Come%20posso%20pagare%3F" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(7.1 7.1) scale(.41)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>Attivalo su WhatsApp · <span class="prezzo">9€</span></a>
-    <p class="small muted" style="margin:-10px 0 18px">Ti rispondiamo in chat con i dati per il bonifico. Appena arriva ricevi il codice. Preferisci l'email? <a data-contatto href="https://docs.google.com/forms/d/e/1FAIpQLSeABRum2wWrx_msEg_uoGi_MayCiL7_xdOmrcHnxQjLUqq9Bg/viewform" target="_blank" rel="noopener">Usa il modulo</a>.</p>
+    <a class="btn btn-paypal btn-lg buy" data-paypal href="https://paypal.me/AdamAbdalla7/9EUR" target="_blank" rel="noopener">Paga subito con <b class="pp-logo"><i>Pay</i><i>Pal</i></b> · <span class="prezzo">9€</span></a>
+    <p class="small muted" style="margin:-10px 0 8px">Dopo il pagamento ricevi il codice all'email del tuo account PayPal, di solito in poche ore. Lo vuoi prima? <a data-pagato href="https://api.whatsapp.com/send?phone=393801707367&amp;text=Ciao!%20Ho%20appena%20pagato%20ProfLampo%20con%20PayPal.%20Il%20nome%20sul%20pagamento%20%C3%A8%3A%20" target="_blank" rel="noopener">Scrivici su WhatsApp</a>.</p>
+    <p class="small muted" style="margin:0 0 18px">Preferisci il bonifico? <a data-buy href="https://api.whatsapp.com/send?phone=393801707367&amp;text=Ciao!%20Vorrei%20attivare%20ProfLampo%20(9%E2%82%AC).%20Come%20posso%20pagare%3F" target="_blank" rel="noopener">Scrivici su WhatsApp</a> oppure <a data-contatto href="https://docs.google.com/forms/d/e/1FAIpQLSeABRum2wWrx_msEg_uoGi_MayCiL7_xdOmrcHnxQjLUqq9Bg/viewform" target="_blank" rel="noopener">usa il modulo</a>.</p>
     <div class="or">Hai già il codice?</div>
     <div class="code-row">
       <input type="text" id="codice" placeholder="LAMPO-XXXX-XXXX" autocomplete="off" aria-label="Codice di sblocco">
@@ -675,6 +676,6 @@ mostraTab(location.hash === '#verifiche' ? 'verifiche' : 'giudizi');
 })();
 </script>
 <a class="wa-fab" data-whatsapp href="https://api.whatsapp.com/send?phone=393801707367&amp;text=Ciao!%20Ho%20una%20domanda%20su%20ProfLampo%3A%20" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(7.1 7.1) scale(.41)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg><span>Scrivici</span></a>
-<script src="acquisto.js?v=7"></script>
+<script src="acquisto.js?v=8"></script>
 </body>
 </html>
